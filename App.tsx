@@ -1,20 +1,24 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useEffect } from 'react';
+import { AuthProvider } from './src/contexts/AuthContext';
+import { Router } from './src/routes'; // Puxa o index.tsx que criamos no Passo 3
+import { initDB } from './src/services/database';
 
 export default function App() {
+  useEffect(() => {
+    async function prepararBanco() {
+      try {
+        await initDB();
+        console.log("Banco de dados SQLite inicializado com sucesso!");
+      } catch (error) {
+        console.error("Falha ao inicializar o SQLite:", error);
+      }
+    }
+    prepararBanco();
+  }, []);
+
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    <AuthProvider>
+      <Router />
+    </AuthProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
