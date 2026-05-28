@@ -1,0 +1,12 @@
+[submodule "src/modulos/imc"]
+	path = src/modulos/imc
+	url = https://github.com/DynamicBR/react-native-calculadora-imc.git
+[submodule "src/modulos/pedidos"]
+	path = src/modulos/pedidos
+	url = https://github.com/DynamicBR/react-native-fast-food.git
+[submodule "src/modulos/conversor"]
+	path = src/modulos/conversor
+	url = https://github.com/DynamicBR/react-native-conversor-moedas.git
+[submodule "src/modulos/solar"]
+	path = src/modulos/solar
+	url = https://github.com/DynamicBR/react-native-sistema-solar.git
